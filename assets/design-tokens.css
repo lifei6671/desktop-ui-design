@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  --ui-bg: #FCFCFA;
+  --ui-surface: #F6F5F3;
+  --ui-surface-hover: #EFEDEA;
+  --ui-surface-active: #E9E7E3;
+  --ui-border: #E7E6E4;
+  --ui-border-strong: #D3D0CA;
+  --ui-control-border: #89867F;
+  --ui-text: #1A1917;
+  --ui-text-secondary: #66635D;
+  --ui-text-muted: #78756F;
+  --ui-primary: #4E7A2B;
+  --ui-primary-hover: #416924;
+  --ui-primary-active: #36571F;
+  --ui-on-primary: #FFFFFF;
+  --ui-selected: #EDF2E6;
+  --ui-success: #4E7A2B;
+  --ui-success-bg: #EDF2E6;
+  --ui-warning: #94602E;
+  --ui-warning-bg: #FBF0DA;
+  --ui-warning-border: #E9DCC0;
+  --ui-danger: #A74C41;
+  --ui-danger-bg: #FAEEEA;
+  --ui-info: #4E6D80;
+  --ui-info-bg: #EDF2F4;
+  --ui-focus: #4E7A2B;
+  --ui-overlay: rgb(26 25 23 / 24%);
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --ui-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ui-font-xs: .75rem;
+  --ui-font-sm: .8125rem;
+  --ui-font-base: .875rem;
+  --ui-font-lg: 1rem;
+  --ui-font-h2: 1.125rem;
+  --ui-font-h1: 1.5rem;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --ui-radius-xs: 3px;
+  --ui-radius-sm: 5px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-control-sm: 28px;
+  --ui-control-md: 32px;
+  --ui-control-lg: 36px;
+  --ui-nav-width: 64px;
+  --ui-toolbar-height: 44px;
+  --ui-inspector-width: 280px;
+  --ui-shadow-popover: 0 4px 16px rgb(26 25 23 / 8%);
+  --ui-shadow-dialog: 0 16px 48px rgb(26 25 23 / 16%);
+  --ui-duration: 150ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ui-duration: 0ms; }
+}
