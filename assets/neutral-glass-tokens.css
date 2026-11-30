@@ -1,0 +1,65 @@
+/* Optional light theme. Load after design-tokens.css; apply data-ui-theme="neutral-glass" on the app root. */
+[data-ui-theme="neutral-glass"] {
+  --ui-bg: #F7F7F7;
+  --ui-surface: #FFFFFF;
+  --ui-surface-hover: #F0F0F0;
+  --ui-surface-active: #E7E7E7;
+  --ui-border: #DEDEDE;
+  --ui-border-strong: #C7C7C7;
+  --ui-control-border: #858585;
+  --ui-text: #171717;
+  --ui-text-secondary: #525252;
+  --ui-text-muted: #666666;
+  --ui-primary: #171717;
+  --ui-primary-hover: #303030;
+  --ui-primary-active: #080808;
+  --ui-on-primary: #FFFFFF;
+  --ui-accent: #0066CC;
+  --ui-selected: #E5EAF1;
+  --ui-focus: #0066CC;
+  --ui-success: #236B43;
+  --ui-success-bg: #EAF4EE;
+  --ui-warning: #98500A;
+  --ui-warning-bg: #FFF1DF;
+  --ui-warning-border: #E6D4BB;
+  --ui-danger: #B12C25;
+  --ui-danger-bg: #FDECEA;
+  --ui-info: #345C83;
+  --ui-info-bg: #EAF1F8;
+  --ui-overlay: rgb(70 70 70 / 35%);
+  --ui-radius-xs: 4px;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-shadow-popover: 0 4px 14px rgb(0 0 0 / 8%), 0 16px 36px -12px rgb(0 0 0 / 16%);
+  --ui-shadow-dialog: 0 20px 60px -12px rgb(0 0 0 / 25%);
+  --ui-sidebar: #EBEBEB;
+  --ui-glass-solid: #FFFFFF;
+  --ui-glass-bg: rgb(255 255 255 / 82%);
+  --ui-glass-filter: blur(20px) saturate(1.25);
+}
+/* Use only for overlays actually above content. Solid by default. */
+[data-ui-theme="neutral-glass"] .ui-glass {
+  background: var(--ui-glass-solid);
+  box-shadow: var(--ui-shadow-popover);
+}
+@supports (backdrop-filter: blur(1px)) {
+  [data-ui-theme="neutral-glass"] .ui-glass {
+    background: var(--ui-glass-bg);
+    backdrop-filter: var(--ui-glass-filter);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-ui-theme="neutral-glass"] .ui-glass {
+    background: var(--ui-glass-solid);
+    backdrop-filter: none;
+  }
+}
+[data-ui-theme="neutral-glass"][data-reduced-transparency="true"] .ui-glass,
+[data-ui-theme="neutral-glass"] [data-reduced-transparency="true"].ui-glass {
+  background: var(--ui-glass-solid);
+  backdrop-filter: none;
+}
+@media (forced-colors: active) {
+  [data-ui-theme="neutral-glass"] .ui-glass { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+}

@@ -7,7 +7,7 @@
 .paper-ui h2 { font-size: var(--ui-font-h2); line-height: 1.45; font-weight: 600; margin: var(--ui-space-6) 0 var(--ui-space-3); }
 .paper-ui p { margin: var(--ui-space-2) 0; }
 .paper-ui .muted { color: var(--ui-text-muted); font-size: var(--ui-font-sm); }
-.paper-ui .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); min-height: var(--ui-control-md); padding: var(--ui-space-1) var(--ui-space-3); border: 1px solid var(--ui-control-border); border-radius: var(--ui-radius-sm); color: var(--ui-text); background: var(--ui-bg); cursor: pointer; transition: background var(--ui-duration), border-color var(--ui-duration); }
+.paper-ui .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); min-height: var(--ui-control-md); padding: var(--ui-space-1) var(--ui-space-3); border: 1px solid var(--ui-control-border); border-radius: var(--ui-radius-sm); color: var(--ui-text); background: var(--ui-bg); cursor: pointer; transition: background var(--ui-motion-hover), border-color var(--ui-motion-hover); }
 .paper-ui .button:hover:not(:disabled) { background: var(--ui-surface-hover); }
 .paper-ui .button:active:not(:disabled) { background: var(--ui-surface-active); }
 .paper-ui .button.primary { color: var(--ui-on-primary); background: var(--ui-primary); border-color: var(--ui-primary); }
@@ -29,7 +29,7 @@
 .paper-ui th, .paper-ui td { border-bottom: 1px solid var(--ui-border); padding: var(--ui-space-2) var(--ui-space-3); vertical-align: top; }
 .paper-ui th { background: var(--ui-surface); font-weight: 600; }
 .paper-ui tr[data-selected="true"] td { background: var(--ui-selected); }
-.paper-ui input[type="checkbox"] { accent-color: var(--ui-primary); inline-size: 16px; block-size: 16px; margin: 4px; }
+.paper-ui input[type="checkbox"] { accent-color: var(--ui-accent); inline-size: 16px; block-size: 16px; margin: 4px; }
 .paper-ui .actions { display: flex; gap: var(--ui-space-2); align-items: center; flex-wrap: wrap; }
 .paper-ui dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; color: var(--ui-text); background: var(--ui-bg); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: var(--ui-space-6); box-shadow: var(--ui-shadow-dialog); }
 .paper-ui dialog::backdrop { background: var(--ui-overlay); }

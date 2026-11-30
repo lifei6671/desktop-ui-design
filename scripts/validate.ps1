@@ -3,7 +3,7 @@ $scriptDir = $PSScriptRoot
 if ($scriptDir.StartsWith('\\?\UNC\')) { $scriptDir = '\\' + $scriptDir.Substring(8) }
 elseif ($scriptDir.StartsWith('\\?\')) { $scriptDir = $scriptDir.Substring(4) }
 $root = [System.IO.Path]::GetDirectoryName($scriptDir)
-$required = @('SKILL.md','README.md','LICENSE','references/visual-design.md','references/interaction-design.md','references/component-patterns.md','references/accessibility.md','references/acceptance-criteria.md','assets/design-tokens.css','assets/components.css','assets/component-gallery.html')
+$required = @('SKILL.md','README.md','LICENSE','references/visual-design.md','references/neutral-glass.md','references/motion-design.md','references/content-design.md','assets/neutral-glass-tokens.css','references/interaction-design.md','references/component-patterns.md','references/accessibility.md','references/acceptance-criteria.md','assets/design-tokens.css','assets/components.css','assets/component-gallery.html')
 foreach ($path in $required) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $path) -PathType Leaf)) { throw "Missing: $path" }
 }
@@ -22,8 +22,9 @@ foreach ($match in [regex]::Matches($skill,'\]\(((?:references|assets)/[^)]+)\)'
 $tokens = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'assets/design-tokens.css')
 $css = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'assets/components.css')
 $html = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'assets/component-gallery.html')
-$defined = @([regex]::Matches($tokens,'(--ui-[a-z0-9-]+)\s*:') | ForEach-Object { $_.Groups[1].Value })
-foreach ($match in [regex]::Matches(($css + $html),'var\((--ui-[a-z0-9-]+)')) {
+$glass = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'assets/neutral-glass-tokens.css')
+$defined = @([regex]::Matches(($tokens + $glass),'(--ui-[a-z0-9-]+)\s*:') | ForEach-Object { $_.Groups[1].Value })
+foreach ($match in [regex]::Matches(($tokens + $glass + $css + $html),'var\((--ui-[a-z0-9-]+)')) {
     if ($defined -notcontains $match.Groups[1].Value) { throw "Undefined token: $($match.Groups[1].Value)" }
 }
 foreach ($match in [regex]::Matches($html,'href="([^"]+\.css)"')) {

@@ -9,6 +9,7 @@ Web/WebView 以 WCAG 2.2 AA 适用条款为目标；原生结合平台辅助技�
 - 模态使用原生 dialog 或成熟组件，设置名称、合理初始焦点、背景不可交互，关闭恢复焦点；若触发元素消失则聚焦合理后继。
 - 动态状态通过适当 live region 传达，不逐字符打断读屏；错误不只靠颜色，禁用用真实语义；不依靠悬停提供唯一入口。
 - 拖拽提供非拖拽替代路径（适用时）；尊重 prefers-reduced-motion、系统缩放、强制颜色；检查 200% 缩放和窄窗。
+- 半透明材质按实际叠加背景验对比度；系统减少透明度、强制颜色或模糊不可用时提供实底降级。减少动效同时覆盖 CSS 与脚本动画，并验证键盘操作即时。
 - 验证键盘、实际屏幕阅读器（Windows Narrator/NVDA、macOS VoiceOver 按平台）、中文输入法。自动化扫描不能替代人工验证。
 
 参考：https://www.w3.org/TR/WCAG22/ 、https://www.w3.org/WAI/ARIA/apg/ 、https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/

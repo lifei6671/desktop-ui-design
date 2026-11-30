@@ -11,6 +11,7 @@
   --ui-text-secondary: #66635D;
   --ui-text-muted: #78756F;
   --ui-primary: #4E7A2B;
+  --ui-accent: #4E7A2B;
   --ui-primary-hover: #416924;
   --ui-primary-active: #36571F;
   --ui-on-primary: #FFFFFF;
@@ -55,7 +56,33 @@
   --ui-shadow-popover: 0 4px 16px rgb(26 25 23 / 8%);
   --ui-shadow-dialog: 0 16px 48px rgb(26 25 23 / 16%);
   --ui-duration: 150ms;
+  --ui-motion-hover: 120ms;
+  --ui-motion-press: 160ms;
+  --ui-motion-icon: 100ms;
+  --ui-motion-tooltip: 150ms;
+  --ui-motion-menu: 200ms;
+  --ui-motion-dialog-in: 240ms;
+  --ui-motion-dialog-out: 150ms;
+  --ui-motion-panel-in: 200ms;
+  --ui-motion-panel-out: 150ms;
+  --ui-motion-expand: 250ms;
+  --ui-motion-collapse: 180ms;
+  --ui-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ui-ease-in-out: cubic-bezier(.65, 0, .35, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --ui-duration: 0ms; }
+  :root {
+    --ui-duration: 0ms;
+    --ui-motion-hover: 0ms;
+    --ui-motion-press: 0ms;
+    --ui-motion-icon: 0ms;
+    --ui-motion-tooltip: 0ms;
+    --ui-motion-menu: 0ms;
+    --ui-motion-dialog-in: 0ms;
+    --ui-motion-dialog-out: 0ms;
+    --ui-motion-panel-in: 0ms;
+    --ui-motion-panel-out: 0ms;
+    --ui-motion-expand: 0ms;
+    --ui-motion-collapse: 0ms;
+  }
 }

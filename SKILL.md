@@ -1,12 +1,12 @@
 ---
 name: desktop-ui-design
-description: Design, implement, refactor, or review desktop productivity interfaces using a warm retro paper visual system and platform-native interaction patterns. Use for desktop apps, Tauri, Electron, WebView, knowledge bases, editors, dashboards, file managers, settings, task boards, and agent workspaces, including UI redesign, component styling, keyboard navigation, accessibility, and interaction QA. 桌面应用界面设计、复古纸感主题、组件开发、交互优化及验收时使用。
+description: Design, implement, refactor, or review desktop productivity interfaces using selectable desktop visual systems, precise micro-interactions and platform-native interaction patterns. Use for desktop apps, Tauri, Electron, WebView, knowledge bases, editors, dashboards, file managers, settings, task boards, and agent workspaces, including UI redesign, component styling, keyboard navigation, accessibility, and interaction QA. 桌面应用界面设计、复古纸感主题、组件开发、交互优化及验收时使用。
 license: MIT
 ---
 
 # Desktop UI Design
 
-现代复古纸感桌面设计技能。目标是交付可持续使用的高密度生产力界面：视觉温润、操作高效、状态真实、跨页面一致。
+桌面产品体验工程技能，默认现代复古纸感，按需选择中性轻玻璃等明确视觉配置。目标是交付可持续使用的高密度生产力界面：视觉温润、操作高效、状态真实、跨页面一致。
 
 ## 规则等级
 
@@ -23,7 +23,9 @@ license: MIT
 | 任务 | 读取资源 |
 | --- | --- |
 | 视觉设计、主题、布局、组件样式 | [视觉规范](references/visual-design.md)、[设计令牌](assets/design-tokens.css) |
-| 所有新增或修改用户交互的任务 | [交互规范](references/interaction-design.md) |
+| 可选中性轻玻璃风格 | [轻玻璃规范](references/neutral-glass.md)、[主题覆盖令牌](assets/neutral-glass-tokens.css) |
+| 所有新增或修改用户交互的任务 | [交互规范](references/interaction-design.md)、[动效与微交互](references/motion-design.md) |
+| 新增或修改界面文字、状态、国际化 | [文案与国际化](references/content-design.md) |
 | 表格、树、表单、编辑器、浮层、任务工作台 | [组件与场景模式](references/component-patterns.md) |
 | 交互组件、键盘、可访问性 | [无障碍](references/accessibility.md) |
 | 所有实现与审查任务 | [验收标准](references/acceptance-criteria.md) |
@@ -32,21 +34,21 @@ license: MIT
 ## 执行流程
 
 1. **识别任务与现状**：阅读项目指令、主题入口、公共组件、业务流程、当前截图和目标平台。区分视觉改造、功能开发、交互修复、审查。记录必须保留的行为、数据边界及实际可运行环境。
-2. **确定设计契约**：选定布局、信息层级、共享设计令牌、主操作、键盘作用域、异步状态、错误恢复和适用验收项。已有应用优先局部改造；遇到会改变核心业务或不可逆行为的歧义才请求澄清。
-3. **实现基础层**：以语义令牌作为主题唯一权威来源。先适配共享控件与布局，再组合页面。优先原生语义或成熟无障碍组件；命令逻辑、权限和禁用状态在菜单、按钮、快捷键之间共享。
-4. **实现完整行为**：覆盖正常、加载、空、无匹配、失败、禁用、焦点及适用取消状态。保留编辑内容、选择和工作上下文。中文输入法组字期间不触发业务命令。
-5. **运行并验证**：执行项目原有测试；打开实际应用或浏览器，检查宽窄窗口、长内容、键盘、焦点、输入法、慢请求与失败恢复。截图检查色温、密度、层级和控件一致性。依据验收标准执行适用用例。
+2. **确定设计契约**：选定视觉配置（已有主题优先；新项目默认纸感）、布局、信息层级、共享设计令牌、主操作、键盘作用域、异步状态、错误恢复和适用验收项。已有应用优先局部改造；遇到会改变核心业务或不可逆行为的歧义才请求澄清。
+3. **实现基础层**：以语义令牌作为主题唯一权威来源。先适配共享控件与布局，再组合页面。优先原生语义或成熟无障碍组件；在目标项目集中维护主题变量、组件适配与动效预算，避免页面各自实现相同控件；命令逻辑、权限和禁用状态在菜单、按钮、快捷键之间共享。
+4. **实现完整行为**：覆盖正常、加载、空、无匹配、失败、禁用、焦点及适用取消状态。保留编辑内容、选择和工作上下文。中文输入法组字期间不触发业务命令。按组件契约实现尺寸、定位、焦点、状态切换、文案与减少动效；高频键盘操作即时响应。
+5. **运行并验证**：执行项目原有测试；打开实际应用或浏览器，检查宽窄窗口、长内容、键盘、焦点、输入法、慢请求与失败恢复。截图检查色温、密度、层级和控件一致性。依据验收标准执行适用用例。使用隔离测试数据和可复现状态（演示后端按需），实际窗口验证平台特有行为；发现偏差后修复并重测，不以静态截图替代行为验证。
 6. **交付**：说明变更、验证环境、已通过测试、未验证/不适用项及仍存在的风险。实际没有截图或运行时验证，不得宣称视觉或交互通过。
 
 ## 核心视觉约束
 
-默认浅色纸白背景、暖灰辅助表面、墨黑正文、苔藓绿主操作、浅琥珀提醒；色彩只服务于功能。小圆角、细边框、线性图标、紧凑工具栏、清晰的阅读空间。通过留白和明度建立层次，卡片只承载独立语义；阴影主要用于浮层。避免营销式巨型标题、泛胶囊、层层卡片、冷蓝紫渐变、仿旧纹理和装饰性发光。
+纸感配置默认浅色纸白背景、暖灰辅助表面、墨黑正文、苔藓绿主操作、浅琥珀提醒；色彩只服务于功能。小圆角、细边框、线性图标、紧凑工具栏、清晰的阅读空间。通过留白和明度建立层次，卡片只承载独立语义；阴影主要用于浮层。避免营销式巨型标题、泛胶囊、层层卡片、冷蓝紫渐变、仿旧纹理和装饰性发光。明确选用轻玻璃配置时，其材质、主操作、圆角等遵循对应主题规范；公共体验规则不变。
 
 ### 视觉参考图使用规范
 
 在执行 UI 设计、重构、组件开发或视觉审查任务之前：
 
-- 必须查看与当前任务相关的视觉参考图。
+- 必须查看与当前任务相关的视觉参考图；纸感参考图不作为其他主题的强制目标。
 - 提取参考图中的色彩关系、空间层次、信息密度、组件形态及排版秩序。
 - 将参考图的视觉语言应用于当前产品的实际业务场景。
 - 具体实现参数统一遵循全局设计令牌。
