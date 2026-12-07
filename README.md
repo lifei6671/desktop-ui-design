@@ -20,6 +20,7 @@
 |---|---|
 | SKILL.md | 技能元数据、触发条件、执行流程及完成条件 |
 | references/visual-design.md | 色彩、排版、布局、组件视觉 |
+| references/design-review.md | 六维设计审查、截图与代码证据、问题分级和修复验证 |
 | references/interaction-design.md | 状态、键盘、数据安全、平台交互 |
 | references/component-patterns.md | 列表、编辑器、表单、菜单等场景 |
 | references/motion-design.md | 按使用频率分级的动效与微交互 |
@@ -52,5 +53,7 @@ powershell -NoProfile -File scripts/validate.ps1
 规范依据：[Agent Skills](https://agentskills.io/)、[Nielsen 可用性原则](https://www.nngroup.com/articles/ten-usability-heuristics/)、[Apple HIG](https://developer.apple.com/design/human-interface-guidelines/)、[Windows 应用设计](https://learn.microsoft.com/en-us/windows/apps/design/)、[WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。
 
 补充参考：[Captae 架构与设计](https://github.com/sol1560/Captae/blob/main/docs/DESIGN.md)、[视觉](https://github.com/sol1560/Captae/blob/main/docs/design/README.md)、[动效](https://github.com/sol1560/Captae/blob/main/docs/MOTION.md)、[多语言](https://github.com/sol1560/Captae/blob/main/docs/I18N.md)。吸收通用设计原则，按本技能语义令牌与跨平台约束实现。
+
+设计审查参考：[LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)。已融合到 [审查流程](references/design-review.md) 及视觉、文案、动效与验收规范；依据任务和证据取舍，保留现有主题与可访问性保障。
 
 MIT License.
